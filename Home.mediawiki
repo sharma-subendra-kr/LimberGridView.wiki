@@ -1,0 +1,186 @@
+LimberGridView
+
+Up and Running.
+* Put the script in your html page.
+    eg. <script type="text/javascript" src = "limberGridView.js"></script>
+
+* Create a limberGridView object.
+    eg. var limberGridView = new LimberGridView(obj);
+* You need to pass an Object (obj) the keys for obj are as follows.
+    * el : 
+        pass an id of the element already present inside the dom including # eg. "#limberGridViewDash"
+    * editable : 
+        values Boolean <true/false>, Default true.  
+        renders a static page if false. Users can edit the resize or move if true
+    * enableInteractiveAddAndCut : 
+        values Boolean <true/false>, Default true. 
+        Enabling will let users add or cut free spaces using drag option via mouse or touch.
+        Overridden by "editable" option. 
+    * enableTouchInteraction : 
+        values Boolean <true/false>, Default true.
+        Enables or disables touch interaction but leaves the mouse interaction alone.
+        Overridden by "editable" option.
+    * dataType : <br>
+        values String <"String"/"node">
+        The data that you will be rendering inside each item. It can be a string(HTML string) or a node object. Selecting node will also support string.
+    * autoArrange : 
+        values Boolean <true/false>
+        Enabling will discard position data if present and arrange all items automatically.
+    * reRenderOnResize : 
+        values Boolean <true/false>, Default true.
+        Enabling will resize all items and rerender. eg. when flipping a tablet device.
+    * initialGridData : 
+        values Object, can be extracted by calling the function getGridData(), keys as follows:
+            1. gridHeight
+               value Number
+               Height of previous or original container where limberGridView was rendered
+            2. gridWidth
+               value Number
+               Width of previous or original container where limberGridView was rendered
+            2. margin
+               value Number
+               Margin defined on items (so that they don't touch eachother) of previous or original container where limberGridView was rendered
+            4. mobileAspectRatio
+                value Number eg. 16/9
+                Aspect ratio for items defined for mobile device of previous or original container where limberGridView was rendered
+            5. initialPositionData
+                Position data of previous or original container where limberGridView was rendered
+                value Array of Objects. Object keys as follows
+                    x
+                    value Number
+                    y
+                    value Number
+                    width
+                    value Number
+                    height
+                    value Number
+    * getItemRenderDataCallback
+        parameters
+        (index, width, height, processType)
+        Callback invoked on rendering each item on limberGridView. 
+        Expects a "string" or a "node" data to render inside each item.
+    * onItemClickCallback
+       parameters
+       (event)
+       Callback invoked if a click event occurs on an item
+    * renderComplete
+       parameters : none
+       Callback invoked on successful render of limberGridView
+    * itemsRenderComplete
+       parameters
+       [index, index, ...], scale, processType
+       Callback invoked on successful render of limberGridView
+    * resizeCompleteCallback
+       parameters
+       (index, {x, y, width, height})
+       Callback invoked on a resize of an item.
+    * moveCompleteCallback
+       parameters
+       status(true/false), index, {x, y, width, height} or event
+       Callback invoked on successful/unsuccessful move operation.
+    * addCompleteCallback
+       parameters 
+       [index, index, ...], width, height, processType
+       Callback invoked on successful add operation
+    * removeCompleteCallback
+       parameters
+       [index, index, ...]
+       Callback invoked on successful remove operation
+
+* processTypes : render, addItems, addItemInteractive, removeItems, resizeItems, onDemand(default for invoked), <custom> (for invoked)
+
+APIs
+
+WARNING : Although each and every function can be accessed, they must not be used unless listed below. They can break everything miserably. 
+
+* getGridData
+    parameters : none
+    retrieves gridData to store so that you can use it to render the exact same view next time.
+* setAddOrCutSpace
+    parameters
+    values String <"ADD"/"CUTSPACE">
+    Toggles between adding or cutting unoccupied space
+* render
+    parameters
+    (positionData, scale = true)
+    This function is to be called WITHOUT any parameters if autoArrange is set to false(in most cases)
+    If autoArrange is true use 
+    first argument as undefined and second as false eg. render(undefined, false)
+    WARNING: never use this function otherwise if you dont know what you are doing
+* renderItems
+    parameters
+    ([index, index, ...], scale = true, processType = "onDemand")
+    This function rerenders each of the item's index listed in the first argument
+    Usage:
+    eg. renderItems([1, 2, ..], false, "any string at or choice default is onDemand")
+    WARNING: never use this function otherwise and strictly with scale = true (for internal use only) or by not defining scale value as false. Third argument is optional.
+* reInitializeEvents
+    parameters : none
+    Re-initializes all the events inside including the click event
+
+* initializeEvents
+    parameters : none
+    initializes all the events inside including the click event     
+
+* unInitializeEvents
+    parameters : none
+    removes all event handlers the click event     
+
+* isMobile
+    parameters : none
+    checks if the device is a mobile
+    Can be Overridden
+
+* MOVE_GUIDE_RADIUS
+    value Number(px) Default 10
+    Radius of the circle move guide
+    WARNING: needs css update if you are changing this. See manual photos.
+
+* RESIZE_SQUARE_GUIDE_LENGTH
+    value Number(px) Default 10
+    Length of the square resize guide
+    WARNING: needs css update if you are changing this. See manual photos.
+
+* RESIZE_SQUARE_BORDER_GUIDE_WIDTH
+    value Number(px) Default 3
+    Border width of the square resize guide
+    WARNING: needs css update if you are changing this. See manual photos.
+
+* AUTO_SCROLL_DISTANCE
+    value Number(px) Default 50
+    Distance to scroll when near the top or bottom the page
+
+* AUTO_SCROLL_POINT
+    value Number(px) Default 50
+    Point at which to start scroll when near the top or bottom the page
+
+* MOVE_OR_RESIZE_HEIGHT_INCREMENTS
+    value Number(px) Default 50
+    Number by which to increase scrollHeight of limberGridView
+
+* MOUSE_DOWN_TIME
+    value Number(ms) Default 500
+    Time to wait start a move, add or cut event
+
+* TOUCH_HOLD_TIME
+    value Number(ms) Default 300
+    Time to wait to start move, add or cut event for touch events
+    WARNING : Won't work if it is greater than 500.
+
+* DEMO_WAIT_TIME
+    value Number(ms) Default 500
+    Time to wait for a resize or a move demo
+
+* WINDOW_RESIZE_WAIT_TIME
+    value Number(ms) Default 1000
+    Time to wait to fire a window resize process
+
+* MARGIN
+    value Number Default 5
+    Margin between items
+
+* MOBILE_ASPECT_RATIO
+    Aspect ratio of items for mobile devices. 
+
+* ADD_OR_CUTSPACE_TOGGLE
+
