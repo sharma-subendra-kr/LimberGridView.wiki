@@ -180,7 +180,9 @@ WARNING : Although each and every function can be accessed, they must not be use
     Margin between items
 
 * MOBILE_ASPECT_RATIO
+    value Number Default 16/9
     Aspect ratio of items for mobile devices. 
 
 * ADD_OR_CUTSPACE_TOGGLE
-
+    Value String Default "ADD" <"ADD"/"CUTSPACE">
+    Use it set cut or add mode before rendering
