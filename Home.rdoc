@@ -1,5 +1,7 @@
 LimberGridView
 
+There is a folder named example. You can put it in you www folder and run test this feature
+
 Up and Running.
 * Put the script in your html page.
     eg. <script type="text/javascript" src = "limberGridView.js"></script>
@@ -186,3 +188,35 @@ WARNING : Although each and every function can be accessed, they must not be use
 * ADD_OR_CUTSPACE_TOGGLE
     Value String Default "ADD" <"ADD"/"CUTSPACE">
     Use it set cut or add mode before rendering
+
+
+
+* Example
+    * Initializing
+        var obj = {
+            el : "#limberGridViewImplement",
+            editable : true,
+            enableInteractiveAddAndCut : true,
+            enableTouchInteraction : true,
+            dataType : "string", // string or node
+            autoArrange : true,
+            reRenderOnResize : true,
+            callbacks : {
+                getItemRenderDataCallback : function
+            },
+            initialGridData : {gridHeight : 624,gridWidth : 985,margin : 5,mobileAspectRatio : 16/9, initialPositionData : [{x : 505, y: 0,  height : 200, width : 200},{x : 0, y: 0, height : 400, width : 500},]
+            }
+        };
+        var limberGridView = new LimberGridView(obj);
+        limberGridView.MOVE_GUIDE_RADIUS = 20;
+        limberGridView.RESIZE_SQUARE_GUIDE_LENGTH = 15;
+        limberGridView.RESIZE_SQUARE_BORDER_GUIDE_WIDTH = 5;
+        limberGridView.AUTO_SCROLL_DISTANCE = 100;
+        limberGridView.AUTO_SCROLL_POINT = 100;
+        limberGridView.MOVE_OR_RESIZE_HEIGHT_INCREMENTS = 100;
+        limberGridView.MOBILE_ASPECT_RATIO = 16/10;
+
+        limberGridView.render();
+        or	
+        limberGridView.render(undefined, false);
+
