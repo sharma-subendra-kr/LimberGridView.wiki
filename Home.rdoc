@@ -1,6 +1,6 @@
 LimberGridView
 
-There is a folder named example. You can put it in you www folder and run test this feature
+There is a folder named example. You can put it in you "www" folder and run test this feature.
 
 Up and Running.
 * Put the script in your html page.
@@ -132,6 +132,16 @@ WARNING : Although each and every function can be accessed, they must not be use
     parameters : none
     checks if the device is a mobile
     Can be Overridden
+
+* addItems
+    parameters
+    (howMany, width, height)
+    Adds Items at the bottom
+
+* removeItems
+    parameters
+    ([index, index, ..., ...])
+    removes items of indices specified
 
 * MOVE_GUIDE_RADIUS
     value Number(px) Default 10
