@@ -108,14 +108,14 @@ WARNING : Although each and every function can be accessed, they must not be use
     This function is to be called WITHOUT any parameters if autoArrange is set to false(in most cases)
     If autoArrange is true use 
     first argument as undefined and second as false eg. render(undefined, false)
-    WARNING: never use this function otherwise if you dont know what you are doing
+    WARNING: never use this function otherwise unless you know what you are doing.
 * renderItems
     parameters
     ([index, index, ...], scale = true, processType = "onDemand")
     This function rerenders each of the item's index listed in the first argument
     Usage:
     eg. renderItems([1, 2, ..], false, "any string at or choice default is onDemand")
-    WARNING: never use this function otherwise and strictly with scale = true (for internal use only) or by not defining scale value as false. Third argument is optional.
+    WARNING: never use this function otherwise and strictly with scale = true or by not defining scale value as false, unless you know what you are doing. Third argument is optional.
 * reInitializeEvents
     parameters : none
     Re-initializes all the events inside including the click event
