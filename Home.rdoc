@@ -138,6 +138,12 @@ WARNING : Although each and every function can be accessed, they must not be use
     (howMany, width, height)
     Adds Items at the bottom
 
+* addItemsAtPositions
+    parameters
+    ([item, item, ...], scale = true, processType)
+    AddsItems specified to the positions.
+    WARNING : Always use scale = false to tell it not to scale. Internally calls renderItems
+
 * removeItems
     parameters
     ([index, index, ..., ...])
