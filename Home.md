@@ -1,3 +1,10 @@
+## Classes
+
+<dl>
+<dt><a href="#LimberGridView">LimberGridView</a></dt>
+<dd></dd>
+</dl>
+
 ## Typedefs
 
 <dl>
@@ -39,6 +46,93 @@
 <dd><p>Constants which you can change or set at any point of time to get the desired behaviour.</p>
 </dd>
 </dl>
+
+<a name="LimberGridView"></a>
+
+## LimberGridView
+**Kind**: global class  
+
+* [LimberGridView](#LimberGridView)
+    * [.renderItem(index)](#LimberGridView+renderItem)
+    * [.getGridData()](#LimberGridView+getGridData) ⇒ <code>object</code>
+    * [.setDeskInteractMode(flag)](#LimberGridView+setDeskInteractMode)
+    * [.setLatchMovedItem(flag)](#LimberGridView+setLatchMovedItem)
+    * [.addItem(item)](#LimberGridView+addItem)
+    * [.removeItem(index)](#LimberGridView+removeItem)
+    * [.setIsMobileCheck(f)](#LimberGridView+setIsMobileCheck)
+
+<a name="LimberGridView+renderItem"></a>
+
+### limberGridView.renderItem(index)
+Call this function to forcefully re-render the contents of the item. Internally calls renderContent. Must be called inside resizeComplete
+
+**Kind**: instance method of [<code>LimberGridView</code>](#LimberGridView)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| index | <code>number</code> | Index of item to force re-render. |
+
+<a name="LimberGridView+getGridData"></a>
+
+### limberGridView.getGridData() ⇒ <code>object</code>
+Call this function to get positionData scaled according to gridData.
+
+**Kind**: instance method of [<code>LimberGridView</code>](#LimberGridView)  
+**Returns**: <code>object</code> - Object containing gridData and positionData.  
+<a name="LimberGridView+setDeskInteractMode"></a>
+
+### limberGridView.setDeskInteractMode(flag)
+Call this function to change DESK_INTERACTION_MODE during runtime.
+
+**Kind**: instance method of [<code>LimberGridView</code>](#LimberGridView)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| flag | <code>string</code> | String "ADD" or "CUTSPACE" |
+
+<a name="LimberGridView+setLatchMovedItem"></a>
+
+### limberGridView.setLatchMovedItem(flag)
+Call this function to change LATCH_MOVED_ITEM during runtime.
+
+**Kind**: instance method of [<code>LimberGridView</code>](#LimberGridView)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| flag | <code>boolean</code> | Boolean true or false. To latch or not to latch. |
+
+<a name="LimberGridView+addItem"></a>
+
+### limberGridView.addItem(item)
+Call this function to add an item.
+
+**Kind**: instance method of [<code>LimberGridView</code>](#LimberGridView)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| item | <code>object</code> | Object with optional properties width and height. |
+
+<a name="LimberGridView+removeItem"></a>
+
+### limberGridView.removeItem(index)
+Call this function to remove an item with the index.
+
+**Kind**: instance method of [<code>LimberGridView</code>](#LimberGridView)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| index | <code>number</code> | Index of the item to be removed. |
+
+<a name="LimberGridView+setIsMobileCheck"></a>
+
+### limberGridView.setIsMobileCheck(f)
+Set isMobileCheck callback function during runtime
+
+**Kind**: instance method of [<code>LimberGridView</code>](#LimberGridView)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| f | [<code>isMobileCheck</code>](#isMobileCheck) | isMobileCheck callback to check if the screen is a mobile device screen. |
 
 <a name="options"></a>
 
